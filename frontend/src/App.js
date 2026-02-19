@@ -699,33 +699,30 @@ const Contact = () => {
                   <Label htmlFor="service" className="text-neutral-400 text-sm uppercase tracking-wider">
                     Select Service
                   </Label>
-                  <Select
+                  <select
+                    id="service"
+                    name="service"
+                    data-testid="contact-service-select"
                     value={formData.service}
-                    onValueChange={(value) => {
-                      setFormData(prev => ({ ...prev, service: value }));
+                    onChange={(e) => {
+                      setFormData(prev => ({ ...prev, service: e.target.value }));
                       if (errors.service) setErrors(prev => ({ ...prev, service: "" }));
                     }}
+                    className={`mt-2 w-full bg-neutral-900 border border-neutral-800 rounded-lg px-3 h-12 text-white focus:ring-2 focus:ring-electric focus:outline-none ${
+                      errors.service ? "border-red-500" : ""
+                    } ${!formData.service ? "text-neutral-500" : ""}`}
                   >
-                    <SelectTrigger 
-                      data-testid="contact-service-select"
-                      className={`mt-2 bg-neutral-900 border-neutral-800 h-12 ${
-                        errors.service ? "border-red-500" : ""
-                      }`}
-                    >
-                      <SelectValue placeholder="Choose a service" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-neutral-900 border-neutral-800">
-                      {services.map((service) => (
-                        <SelectItem 
-                          key={service.id} 
-                          value={service.title}
-                          className="hover:bg-neutral-800"
-                        >
-                          {service.title}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    <option value="" disabled>Choose a service</option>
+                    {services.map((service) => (
+                      <option 
+                        key={service.id} 
+                        value={service.title}
+                        className="bg-neutral-900 text-white"
+                      >
+                        {service.title}
+                      </option>
+                    ))}
+                  </select>
                   {errors.service && (
                     <p className="text-red-500 text-sm mt-1">{errors.service}</p>
                   )}
